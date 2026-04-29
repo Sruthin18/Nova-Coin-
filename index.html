@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src='//libtl.com/sdk.js' data-zone='10939879' data-sdk='show_10939879'></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="manifest" href="/manifest.json" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <title>Nova Coin - Tap to Earn</title>
+  </head>
+  <body class="bg-black text-white antialiased overflow-hidden selection:bg-amber-500/30">
+    <div class="flex justify-center h-screen w-full bg-neutral-950">
+      <div id="root" class="relative w-full max-w-md h-full bg-black shadow-2xl shadow-amber-500/5 overflow-hidden"></div>
+    </div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js').catch(err => {
+            console.log('Service Worker registration failed:', err);
+          });
+        });
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

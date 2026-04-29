@@ -1,0 +1,6 @@
+{
+  "name": "Nova Coin",
+  "description": "Tap to Earn Game with upgrades, rewards, and viral features.",
+  "requestFramePermissions": ["vibrate"],
+  "majorCapabilities": []
+}
