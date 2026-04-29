@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Hand, Tv, CheckCircle, Crosshair, Gift, Clock, Zap, MessageCircle, Wallet, Star, ArrowUp, Users, Compass } from 'lucide-react';
+import { Hand, Tv, CheckCircle, Crosshair, Gift, Clock, Zap, MessageCircle, Wallet, Star, ArrowUp, Users, Compass, Twitter, Youtube } from 'lucide-react';
 import { GameState } from '../lib/useGameState';
 import { soundService } from '../lib/sounds';
 
@@ -380,6 +380,120 @@ export default function EarnTab({ state, updateState, addCoins }: EarnTabProps) 
       <div className="space-y-4">
         <h3 className="text-sm font-semibold tracking-widest uppercase text-amber-500/80">Special Events</h3>
         
+        {/* Follow X Task */}
+        <div className="glass-panel p-4 rounded-2xl flex items-center justify-between border border-blue-500/20">
+          <div className="flex items-center space-x-4">
+            <div className="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center border border-blue-500/30">
+              <Twitter size={24} />
+            </div>
+            <div>
+              <h4 className="font-bold text-white">Follow X</h4>
+              <p className="text-xs text-gray-400">Reward: 500,000 Coins</p>
+            </div>
+          </div>
+          <div className="flex items-center">
+            {state.claimedTasks.follow_x ? (
+               <span className="text-xs font-bold text-gray-500 tracking-wider flex items-center"><CheckCircle size={14} className="mr-1 text-green-500" />CLAIMED</span>
+            ) : state.tasks.follow_x ? (
+               <button onClick={() => claimTask('follow_x', 500000)} className="px-3 py-1.5 bg-gradient-to-r from-amber-400 to-amber-600 text-black text-xs font-black tracking-widest uppercase rounded-full shadow-[0_0_10px_rgba(245,158,11,0.5)] animate-pulse">Claim 500k</button>
+            ) : (
+               <button 
+                onClick={() => {
+                   const xUrl = 'https://x.com/novacoinlatest';
+                   try {
+                     if (typeof WebApp !== 'undefined' && WebApp.initDataUnsafe?.user) {
+                       WebApp.openLink(xUrl);
+                     } else {
+                       window.open(xUrl, '_blank');
+                     }
+                   } catch(e) {
+                     window.open(xUrl, '_blank');
+                   }
+                   setTimeout(() => {
+                     updateState(prev => ({ tasks: { ...prev.tasks, follow_x: true }}));
+                   }, 2000);
+                }}
+                className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-bold rounded-xl shadow-[0_0_10px_rgba(59,130,246,0.3)] hover:scale-105 active:scale-95 transition-all">Go</button>
+            )}
+          </div>
+        </div>
+
+        {/* Discord Task */}
+        <div className="glass-panel p-4 rounded-2xl flex items-center justify-between border border-indigo-500/20">
+          <div className="flex items-center space-x-4">
+            <div className="w-12 h-12 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30">
+              <MessageCircle size={24} />
+            </div>
+            <div>
+              <h4 className="font-bold text-white">Join Discord</h4>
+              <p className="text-xs text-gray-400">Reward: 1,000,000 Coins</p>
+            </div>
+          </div>
+          <div className="flex items-center">
+            {state.claimedTasks.join_discord ? (
+               <span className="text-xs font-bold text-gray-500 tracking-wider flex items-center"><CheckCircle size={14} className="mr-1 text-green-500" />CLAIMED</span>
+            ) : state.tasks.join_discord ? (
+               <button onClick={() => claimTask('join_discord', 1000000)} className="px-3 py-1.5 bg-gradient-to-r from-amber-400 to-amber-600 text-black text-xs font-black tracking-widest uppercase rounded-full shadow-[0_0_10px_rgba(245,158,11,0.5)] animate-pulse">Claim 1M</button>
+            ) : (
+               <button 
+                onClick={() => {
+                   const discordUrl = 'https://discord.com/invite/novacoin';
+                   try {
+                     if (typeof WebApp !== 'undefined' && WebApp.initDataUnsafe?.user) {
+                       WebApp.openLink(discordUrl);
+                     } else {
+                       window.open(discordUrl, '_blank');
+                     }
+                   } catch(e) {
+                     window.open(discordUrl, '_blank');
+                   }
+                   setTimeout(() => {
+                     updateState(prev => ({ tasks: { ...prev.tasks, join_discord: true }}));
+                   }, 2000);
+                }}
+                className="px-6 py-3 bg-gradient-to-r from-indigo-500 to-indigo-600 text-white text-xs font-bold rounded-xl shadow-[0_0_10px_rgba(99,102,241,0.3)] hover:scale-105 active:scale-95 transition-all">Go</button>
+            )}
+          </div>
+        </div>
+        
+        {/* YouTube Task */}
+        <div className="glass-panel p-4 rounded-2xl flex items-center justify-between border border-red-500/20">
+          <div className="flex items-center space-x-4">
+            <div className="w-12 h-12 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center border border-red-500/30">
+              <Youtube size={24} />
+            </div>
+            <div>
+              <h4 className="font-bold text-white">Watch YouTube</h4>
+              <p className="text-xs text-gray-400">Reward: 500,000 Coins</p>
+            </div>
+          </div>
+          <div className="flex items-center">
+            {state.claimedTasks.watch_youtube ? (
+               <span className="text-xs font-bold text-gray-500 tracking-wider flex items-center"><CheckCircle size={14} className="mr-1 text-green-500" />CLAIMED</span>
+            ) : state.tasks.watch_youtube ? (
+               <button onClick={() => claimTask('watch_youtube', 500000)} className="px-3 py-1.5 bg-gradient-to-r from-amber-400 to-amber-600 text-black text-xs font-black tracking-widest uppercase rounded-full shadow-[0_0_10px_rgba(245,158,11,0.5)] animate-pulse">Claim 500k</button>
+            ) : (
+               <button 
+                onClick={() => {
+                   const youtubeUrl = 'https://youtube.com/@novacoin';
+                   try {
+                     if (typeof WebApp !== 'undefined' && WebApp.initDataUnsafe?.user) {
+                       WebApp.openLink(youtubeUrl);
+                     } else {
+                       window.open(youtubeUrl, '_blank');
+                     }
+                   } catch(e) {
+                     window.open(youtubeUrl, '_blank');
+                   }
+                   setTimeout(() => {
+                     updateState(prev => ({ tasks: { ...prev.tasks, watch_youtube: true }}));
+                   }, 2000);
+                }}
+                className="px-6 py-3 bg-gradient-to-r from-red-500 to-red-600 text-white text-xs font-bold rounded-xl shadow-[0_0_10px_rgba(239,68,68,0.3)] hover:scale-105 active:scale-95 transition-all">Go</button>
+            )}
+          </div>
+        </div>
+
         {/* Telegram Task */}
         <div className="glass-panel p-4 rounded-2xl flex items-center justify-between border border-blue-500/20">
           <div className="flex items-center space-x-4">

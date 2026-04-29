@@ -114,16 +114,19 @@ export default function App() {
   }
 
   return (
-    <div className="w-full h-[100dvh] bg-black text-white flex flex-col font-sans overflow-hidden relative selection:bg-amber-500/30">
+    <div className="w-full h-full bg-black text-white flex flex-col font-sans overflow-hidden relative selection:bg-amber-500/30">
       
+      {/* Top Safe Area Spacing */}
+      <div className="h-[env(safe-area-inset-top,0px)] bg-black/40 backdrop-blur-md sticky top-0 z-50 w-full" />
+
       {/* Dynamic Background Atmosphere */}
-      <div className="absolute top-0 left-0 w-full h-[50vh] pointer-events-none opacity-40 mix-blend-screen z-0">
+      <div className="absolute top-0 left-0 w-full h-[50vh] pointer-events-none opacity-30 mix-blend-screen z-0">
          <div className="absolute -top-[100px] -left-[100px] w-[300px] h-[300px] bg-amber-600/30 rounded-full blur-[80px]" />
          <div className="absolute -top-[50px] -right-[100px] w-[250px] h-[250px] bg-purple-600/20 rounded-full blur-[80px]" />
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 overflow-hidden relative z-10 w-full h-full max-w-xl mx-auto flex flex-col">
+      <div className="flex-1 overflow-hidden relative z-10 w-full h-full max-w-2xl mx-auto flex flex-col border-x border-gray-900/50">
         <div className="flex-1 overflow-hidden relative">
           <AnimatePresence mode="wait">
             {activeTab === 'home' && (

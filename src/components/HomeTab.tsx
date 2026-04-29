@@ -149,7 +149,7 @@ export default function HomeTab({ state, handleTap, cps }: HomeTabProps) {
 
         {/* The Coin */}
         <motion.div 
-          className={`relative z-10 w-64 h-64 rounded-full flex items-center justify-center cursor-pointer pointer-events-auto ${state.energy <= 0 ? 'opacity-50 grayscale' : ''}`}
+          className={`relative z-10 w-64 h-64 sm:w-80 sm:h-80 rounded-full flex items-center justify-center cursor-pointer pointer-events-auto ${state.energy <= 0 ? 'opacity-50 grayscale' : ''}`}
           whileTap={state.energy > 0 ? { scale: 0.92 } : undefined}
           onClick={onTouchClick}
           style={state.energy > 0 ? {

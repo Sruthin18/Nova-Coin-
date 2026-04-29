@@ -20,7 +20,7 @@ export default function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
 
   return (
     <div className="absolute bottom-0 left-0 w-full bg-gray-950/80 backdrop-blur-xl border-t border-gray-800/60 pb-safe z-50">
-      <div className="flex justify-around items-center h-20 px-2">
+      <div className="flex justify-around items-center h-16 sm:h-20 px-2 max-w-2xl mx-auto">
         {navItems.map(item => {
           const isActive = activeTab === item.id;
           return (
